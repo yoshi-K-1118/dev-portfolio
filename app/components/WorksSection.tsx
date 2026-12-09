@@ -31,9 +31,9 @@ const works: Work[] = [
     category: "個人客の顧客管理",
     description:
       "接客業の方が、お客様を一人ずつ覚えておくための顧客管理アプリ。呼び名・好み・触れてはいけないこと・接客の記録・売掛をまとめて持ち、SNSの紐付けや売上の集計まで行う。すべて端末内に保存し、外部へ送信しない。日本語・英語・韓国語・繁体字中国語の4言語対応。",
-    url: "https://apps.apple.com/jp/app/id6818886902",
+    url: "/kokyakumi",
     tech: ["SwiftUI", "SwiftData", "StoreKit 2", "AdMob"],
-    linkLabel: "App Store",
+    linkLabel: "紹介ページを見る",
   },
   {
     title: "Scanmi",
@@ -150,6 +150,7 @@ type Tab = (typeof tabs)[number];
 
 function WorkRow({ work, index }: { work: Work; index: number }) {
   const hasLink = Boolean(work.url);
+  const isInternal = work.url?.startsWith("/") && !work.url.startsWith("//");
 
   const content = (
     <>
@@ -179,10 +180,10 @@ function WorkRow({ work, index }: { work: Work; index: number }) {
       {hasLink ? (
         <>
           <span className="hidden sm:flex items-start pt-1 font-mono text-sm text-muted transition-all group-hover:text-accent group-hover:translate-x-1">
-            {work.linkLabel} ↗
+            {work.linkLabel} {isInternal ? "→" : "↗"}
           </span>
           <span className="sm:hidden font-mono text-xs text-accent">
-            {work.linkLabel} ↗
+            {work.linkLabel} {isInternal ? "→" : "↗"}
           </span>
         </>
       ) : (
@@ -207,8 +208,8 @@ function WorkRow({ work, index }: { work: Work; index: number }) {
     <li className="border-t border-line">
       <a
         href={work.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isInternal ? undefined : "_blank"}
+        rel={isInternal ? undefined : "noopener noreferrer"}
         className="group grid gap-y-3 py-9 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-x-6"
       >
         {content}
